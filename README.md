@@ -82,11 +82,11 @@ This application is a list of applications I have developed with additional func
   A client app for Bluesky, the social network built on the AT Protocol. Enjoy your feeds and lists freely, with features optimized for Apple devices such as multiple accounts, Handoff and widgets.  
   [Support page](https://iroiro.dev/en/product/atpnexus)  
 <p align="right">
-    <img src="https://img.shields.io/badge/macOS-26.1+-red.svg" />
-    <img src="https://img.shields.io/badge/iOS-26.1+-green.svg" />
-    <img src="https://img.shields.io/badge/iPadOS-26.1+-brightgreen.svg" />
+    <img src="https://img.shields.io/badge/macOS-27.0+-red.svg" />
+    <img src="https://img.shields.io/badge/iOS-27.0+-green.svg" />
+    <img src="https://img.shields.io/badge/iPadOS-27.0+-brightgreen.svg" />
     <img src="https://img.shields.io/badge/watchOS-26.1+-yellowgreen.svg" />
-    <img src="https://img.shields.io/badge/visionOS-26.1+-blue.svg" />
+    <img src="https://img.shields.io/badge/visionOS-27.0+-blue.svg" />
 </p>
 
 - [FileSprout](https://apps.apple.com/app/id6755629616) ( 2025 ~ )  
@@ -107,10 +107,10 @@ This application is a list of applications I have developed with additional func
   Search and manage information on Japanese corporations from gBizINFO, provided by the Ministry of Economy, Trade and Industry. Available in Japanese only.  
   [Support page](https://iroiro.dev/product/japancorpinfo)  
 <p align="right">
-    <img src="https://img.shields.io/badge/macOS-26+-red.svg" />
-    <img src="https://img.shields.io/badge/iOS-26+-green.svg" />
-    <img src="https://img.shields.io/badge/iPadOS-26+-brightgreen.svg" />
-    <img src="https://img.shields.io/badge/visionOS-26+-blue.svg" />
+    <img src="https://img.shields.io/badge/macOS-27.0+-red.svg" />
+    <img src="https://img.shields.io/badge/iOS-27.0+-green.svg" />
+    <img src="https://img.shields.io/badge/iPadOS-27.0+-brightgreen.svg" />
+    <img src="https://img.shields.io/badge/visionOS-27.0+-blue.svg" />
 </p>
 
 - [Mahjong Tile Converter](https://apps.apple.com/app/mahjong-tile-converter/id6470128646) ( 2023 ~ )  
@@ -157,10 +157,10 @@ This application is a list of applications I have developed with additional func
   It is a text editor that can read out text to check for strange expressions.  
   [Support page](https://iroiro.dev/en/product/simpleeditorx)  
 <p align="right">
-    <img src="https://img.shields.io/badge/macOS-26+-red.svg" />
-    <img src="https://img.shields.io/badge/iOS-26+-green.svg" />
-    <img src="https://img.shields.io/badge/iPadOS-26+-brightgreen.svg" />
-    <img src="https://img.shields.io/badge/visionOS-26+-blue.svg" />
+    <img src="https://img.shields.io/badge/macOS-27.0+-red.svg" />
+    <img src="https://img.shields.io/badge/iOS-27.0+-green.svg" />
+    <img src="https://img.shields.io/badge/iPadOS-27.0+-brightgreen.svg" />
+    <img src="https://img.shields.io/badge/visionOS-27.0+-blue.svg" />
 </p>
 
 ### Porting app
