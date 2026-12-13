@@ -1,0 +1,96 @@
+# Shared DocC build and GitHub Pages deploy for Swift packages.
+# Each package calls this from its own thin .github/workflows/docc.yml (see docs/swift-ci.md).
+# Pull requests only build the documentation. Deploys happen on the default branch only.
+name: DocC build and deploy
+
+on:
+  workflow_call:
+    inputs:
+      targets:
+        description: Space-separated list of targets to document. More than one target builds combined documentation.
+        type: string
+        required: true
+      hosting-base-path:
+        description: Base path on GitHub Pages. Defaults to the repository name.
+        type: string
+        default: ""
+      deploy:
+        description: Deploy to GitHub Pages on pushes to the default branch. Turn off for repositories without Pages.
+        type: boolean
+        default: true
+      macos-runner:
+        description: Runner label for the build job.
+        type: string
+        default: macos-latest
+      xcode-version:
+        description: Xcode version for setup-xcode (for example latest-stable or 26.2).
+        type: string
+        default: latest-stable
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: Build DocC
+    runs-on: ${{ inputs.macos-runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: ${{ inputs.xcode-version }}
+      - name: Build DocC
+        env:
+          TARGETS: ${{ inputs.targets }}
+          HOSTING_BASE_PATH: ${{ inputs.hosting-base-path }}
+        run: |
+          set -euo pipefail
+          args=()
+          count=0
+          for target in $TARGETS; do
+            args+=(--target "$target")
+            count=$((count + 1))
+          done
+          if [ "$count" -eq 0 ]; then
+            echo "::error::The targets input is empty."
+            exit 1
+          fi
+          if [ "$count" -gt 1 ]; then
+            args+=(--enable-experimental-combined-documentation)
+          fi
+          base_path="${HOSTING_BASE_PATH:-${GITHUB_REPOSITORY#*/}}"
+          swift package --allow-writing-to-directory ./docs \
+            generate-documentation \
+            "${args[@]}" \
+            --disable-indexing \
+            --transform-for-static-hosting \
+            --hosting-base-path "$base_path" \
+            --output-path ./docs
+      - name: Upload artifact
+        if: inputs.deploy && github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: inputs.deploy && github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

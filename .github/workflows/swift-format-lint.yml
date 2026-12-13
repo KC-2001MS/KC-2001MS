@@ -1,0 +1,25 @@
+# Shared swift-format lint for Swift packages.
+# Each package calls this from its own thin .github/workflows/format.yml (see docs/swift-ci.md).
+# A .swift-format file at the package root is used when present.
+name: Swift format lint
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Lint
+        uses: mtgto/swift-format-action@main
+        with:
+          configuration_file: .swift-format
+          all_files: true
+          max_warnings: -1
